@@ -1,0 +1,100 @@
+### 1. Create College 
+POST http://localhost:3000/api/colleges 
+Content-Type: application/json { "name": "REVA University" }
+
+### 2. Create Students
+POST http://localhost:3000/api/students
+Content-Type: application/json
+
+{
+  "college_id": 1,
+  "name": "Vidhi Kamat",
+  "email": "vidhi@example.com"
+}
+###
+POST http://localhost:3000/api/students
+Content-Type: application/json
+
+{
+  "college_id": 1,
+  "name": "Jonny Hussain",
+  "email": "jonny@example.com"
+}
+
+### 3. Create Event
+POST http://localhost:3000/api/events
+Content-Type: application/json
+
+{ "college_id": 1, 
+  "name": "AI TALK", 
+  "type": "Seminar", 
+  "event_date": "2025-08-11", 
+  "max_capacity": 250
+}
+
+### 4. Register Students for Event
+POST http://localhost:3000/api/students/register
+Content-Type: application/json
+
+{
+  "student_id": 5,
+  "event_id": 6
+}
+###
+POST http://localhost:3000/api/students/register
+Content-Type: application/json
+
+{
+  "student_id": 4,
+  "event_id": 1
+}
+
+### 5. Mark Attendance
+POST http://localhost:3000/api/attendance
+Content-Type: application/json
+
+{
+  "registration_id": 10,
+  "attended": true
+}
+###
+
+POST http://localhost:3000/api/attendance
+Content-Type: application/json
+
+{
+  "registration_id": 10,
+  "attended": true
+}
+
+### 6. Submit Feedback
+POST http://localhost:3000/api/feedback
+Content-Type: application/json
+
+{
+  "registration_id": 10,
+  "rating": 5
+}
+###
+POST http://localhost:3000/api/feedback
+Content-Type: application/json
+
+{
+  "registration_id": 5,
+  "rating": 4
+}
+
+### 7. Event Popularity Report
+GET http://localhost:3000/api/reports/event-popularity
+
+### 8. Student Participation Report
+GET http://localhost:3000/api/reports/student-participation
+
+### 9. Top 3 Most Active Students
+GET http://localhost:3000/api/reports/top-active-students
+
+### 10. Attendance Percentage Report
+GET http://localhost:3000/api/reports/attendance-percentage
+
+### 11. Average Feedback Report
+GET http://localhost:3000/api/reports/average-feedback

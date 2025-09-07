@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Event Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input,
+        select,
+        button {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Campus Event Management</h1>
+
+    <h2>Create Event</h2>
+    <form id="eventForm">
+        <input type="number" id="college_id" placeholder="College ID" required>
+        <input type="text" id="event_name" placeholder="Event Name" required>
+        <input type="text" id="event_type" placeholder="Type (Workshop/Seminar)" required>
+        <input type="date" id="event_date" required>
+        <input type="number" id="max_capacity" placeholder="Max Capacity" required>
+        <button type="submit">Add Event</button>
+    </form>
+    <p id="eventMsg"></p>
+
+    <h2>Register Student</h2>
+    <form id="registerForm">
+        <input type="number" id="student_id" placeholder="Student ID" required>
+        <input type="number" id="event_id" placeholder="Event ID" required>
+        <button type="submit">Register</button>
+    </form>
+    <p id="registerMsg"></p>
+
+    <h2>Reports</h2>
+    <button onclick="fetchReport('/api/reports/event-popularity', 'Event Popularity')">Event Popularity</button>
+    <button onclick="fetchReport('/api/reports/student-participation', 'Student Participation')">Student
+        Participation</button>
+    <button onclick="fetchReport('/api/reports/top-active-students', 'Top Active Students')">Top Active
+        Students</button>
+    <button onclick="fetchReport('/api/reports/attendance-percentage', 'Attendance %')">Attendance %</button>
+    <button onclick="fetchReport('/api/reports/average-feedback', 'Average Feedback')">Average Feedback</button>
+
+    <div id="report"></div>
+
+    <script>
+        const API_URL = "http://localhost:3000";
+
+        // Create Event
+        document.getElementById("eventForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const body = {
+                college_id: document.getElementById("college_id").value,
+                name: document.getElementById("event_name").value,
+                type: document.getElementById("event_type").value,
+                event_date: document.getElementById("event_date").value,
+                max_capacity: document.getElementById("max_capacity").value,
+            };
+            const res = await fetch(API_URL + "/api/events", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+            });
+            const data = await res.json();
+            document.getElementById("eventMsg").innerText = JSON.stringify(data);
+        });
+
+        // Register Student
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const body = {
+                student_id: document.getElementById("student_id").value,
+                event_id: document.getElementById("event_id").value,
+            };
+            const res = await fetch(API_URL + "/api/students/register", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+            });
+            const data = await res.json();
+            document.getElementById("registerMsg").innerText = JSON.stringify(data);
+        });
+
+        // Fetch reports
+        async function fetchReport(endpoint, title) {
+            const res = await fetch(API_URL + endpoint);
+            const data = await res.json();
+
+            let html = `<h3>${title}</h3><table><tr>`;
+            if (data.length > 0) {
+                Object.keys(data[0]).forEach(key => html += `<th>${key}</th>`);
+                html += "</tr>";
+                data.forEach(row => {
+                    html += "<tr>";
+                    Object.values(row).forEach(val => html += `<td>${val}</td>`);
+                    html += "</tr>";
+                });
+            } else {
+                html += "<td>No data</td></tr>";
+            }
+            html += "</table>";
+            document.getElementById("report").innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>
